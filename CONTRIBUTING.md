@@ -13,9 +13,9 @@ To start contributing, you need to install [Bun](https://bun.sh/)
 3. Navigate inside the directory and install the dev, and normal dependencies.
     - `cd bot && bun install`
 
-4. Install ESLint and Prettier as an extension in your IDE to help with types and formatting.
+4. Install the ESLint extension in your IDE. ESLint handles both linting and formatting (through its stylistic rules).
 
-5. Fill out `.env` with your API keys (see below to see how).
+5. Copy `.env.template` to `.env` and fill it out with your API keys (see below to see how).
 
 ## Getting API keys
 
@@ -29,9 +29,11 @@ You need to fill `.env` with the appropriate API keys to make the bot work. Here
 
 3. Reset its token and get the new one.
 
-4. You should also enable all 3 of the privileged intents for the bot to function.
+4. Enable the **Message Content** privileged intent. Prefix commands need it.
 
-### OSU_ACCESS_TOKEN (osu! key to make leaderboard commands function)
+### OSU_ACCESS_TOKEN (optional, for the leaderboard command)
+
+This is your osu! website session cookie. Beatmap leaderboards need an account with osu!supporter.
 
 1. Go to [osu!'s home page](https://osu.ppy.sh/home) and press f12 to open up the developer page.
 
@@ -41,7 +43,7 @@ You need to fill `.env` with the appropriate API keys to make the bot work. Here
 
 4. Search for an item named `osu_session`
 
-5. Copy its value, that's your `OSU_SESSION` key.
+5. Copy its value and set it as `OSU_ACCESS_TOKEN`.
 
 ### OSU_CLIENT_SECRET and OSU_CLIENT_ID (osu! Auth)
 
@@ -53,17 +55,13 @@ You need to fill `.env` with the appropriate API keys to make the bot work. Here
 
 4. Copy its Client ID and Client secret, paste them into the env file and you're good to go.
 
-### OSU_AUTH_URL (callback URL for /link command)
+### HANAMI_WEB_URL and BOT_LINK_SECRET (for /link)
 
-This one is a little tricky, because you will need to host the callback website (which runs a Bun server).
+`/link` creates a one-time link ticket on [Hanami Web](https://github.com/hanami-osu/web), which handles the osu! sign-in and stores the link in the bot's database. To use it locally, run Hanami Web by following its README.
 
-1. You can host this using platforms that support Docker or Bun, such as [Railway](https://railway.app), [Render](https://render.com), or your own VPS.
+1. Set `HANAMI_WEB_URL` to the root URL of your Hanami Web instance (for example `http://localhost:3000`).
 
-2. For example, on Railway or Render: create a new project, select "Deploy from GitHub repo", and input the template repo <https://github.com/hanami-osu/web>.
-
-3. The platform will automatically detect the Dockerfile or Bun environment and build the website for you.
-
-4. Once deployed, copy the provided URL, add it to `Application Callback URLs` in your osu! Application, and set it as `OSU_AUTH_URL` in your `.env` file.
+2. Generate a secret with `openssl rand -hex 32` and set it as `BOT_LINK_SECRET` in both the bot's `.env` and Hanami Web's `.env`.
 
 ### ERROR_CHANNEL_ID (Optional - for error logging)
 
@@ -83,7 +81,7 @@ This one is a little tricky, because you will need to host the callback website 
 
 ### DEV (Development mode)
 
-Set this to `1` to enable development mode, or `0` for production. For local development, keep it as `1`.
+You don't need to set this yourself. `bun dev` runs with `DEV=true`, which registers slash commands only in the server given by `DEV_GUILD_ID`. `bun start` runs with `DEV=false` and registers them globally.
 
 ### Database Configuration (MariaDB/MySQL)
 
@@ -112,29 +110,24 @@ This project uses Redis to remember button message data even after the bot was r
 
 After setting up all the environment variables:
 
-1. Copy `.env.template` to `.env`:
+1. Make sure `.env` exists (`cp .env.template .env`) and has all the required values from the sections above.
 
-    ```bash
-    cp .env.template .env
-    ```
-
-2. Fill in all the required values in `.env` according to the sections above.
-
-3. Set up the database schema and generate the Prisma client:
+2. Set up the database schema and generate the Prisma client:
 
     ```bash
     bunx prisma db push
     bunx prisma generate
     ```
 
-4. Start the bot:
+3. Start the bot. For development, use `bun dev` so slash commands only register in your `DEV_GUILD_ID` server:
     ```bash
-    bun start
+    bun dev
     ```
+    `bun start` runs it in production mode instead.
 
 ## Development Guidelines
 
-- Use ESLint and Prettier for code formatting
+- Run `bun run check` (TypeScript and ESLint) and `bun test` before submitting
 - Follow the existing code structure and patterns
 - Test your changes thoroughly before submitting a pull request
 - Make sure all environment variables are properly configured

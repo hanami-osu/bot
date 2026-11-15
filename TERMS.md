@@ -45,10 +45,8 @@ Hanami is provided "as is" without any warranties, expressed or implied. We do n
 
 ## 10. License
 
-Hanami is open-source software licensed under the Apache License, Version 2.0 (the "License"). You may obtain a copy of the License at:
-
-[http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
+Hanami is open-source software licensed under the GNU Affero General Public License version 3 only (`AGPL-3.0-only`). See the [LICENSE](./LICENSE) file for the full terms.
 
 ## 11. Contact
 
-If you have any questions about these Terms or the license, please contact us through our support server or via Discord DM to the bot owner.
+If you have any questions about these Terms or the license, email legal@yorunoken.com. The support server is for general help, not for legal requests.

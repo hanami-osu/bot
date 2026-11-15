@@ -8,7 +8,7 @@ Welcome to Hanami. This privacy policy explains how we collect, use, and protect
 
 Hanami collects and stores the following information:
 
-- Discord user IDs, usernames, and user preferences (e.g., preferred game modes, embed styles)
+- Discord user IDs and user preferences (e.g., preferred game modes, embed styles)
 - Server IDs, server names, server owner IDs, and bot join dates
 - Server custom command prefixes
 - Command usage statistics and execution logs (including user IDs, usernames, server IDs, server names, and commands executed)
@@ -45,12 +45,11 @@ You have the right to:
 
 ### Deleting Bot data yourself
 
-Sign in at [hanami.yorunoken.com](https://hanami.yorunoken.com) with the same Discord account and open account privacy. You can delete either or both of the following immediately, without deleting your Hanami website account:
+Sign in at [hanami.yorunoken.com](https://hanami.yorunoken.com) with the same Discord account, open account privacy, and delete your Hanami account. This immediately removes your Hanami website account together with your Bot user row (keyed to your Discord ID, including your linked osu! ID and saved preferences). The bot stops recognising you until you link again.
 
-- **Score history** — cached osu! scores stored against your linked osu! ID, together with the pp values calculated from them. This includes plays cached because someone else ran a command on your osu! profile.
-- **Bot account** — the user row keyed to your Discord ID, including your linked osu! ID and saved preferences. The bot stops recognising you until you link again.
+To stop the bot using your osu! account without deleting anything else, run `/unlink`.
 
-Deletion requires a recent Discord sign-in and a typed confirmation. Scores may be cached again if someone later runs a command against the same osu! profile. Server records (server IDs, names, owner IDs, prefixes) belong to the server rather than to you and are removed when the bot leaves the server.
+Deletion requires a recent Discord sign-in and a typed confirmation. It does not remove cached osu! scores and beatmap data, which are tied to osu! IDs rather than to your Discord account; email privacy@yorunoken.com to request their removal. Scores may be cached again if someone later runs a command against the same osu! profile. Server records (server IDs, names, owner IDs, prefixes) belong to the server rather than to you and are removed when the bot leaves the server.
 
 ## 7. Changes to This Policy
 
@@ -58,4 +57,4 @@ We may update this privacy policy from time to time. We will notify users of any
 
 ## 8. Contact Us
 
-If you have any questions about this privacy policy, please contact us through our support server or via Discord DM to the bot owner.
+If you have any questions about this privacy policy or want to make a privacy request, email privacy@yorunoken.com. The support server is for general help, not for privacy requests.
