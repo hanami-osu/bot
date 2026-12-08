@@ -66,7 +66,7 @@ export function supporterRequiredEmbed(): Embed.Structure {
     return simpleErrorEmbed(
         "This leaderboard needs an active osu!supporter tag on the bot's osu! account. "
         + "It looks like supporter has run out. Consider donating to keep this feature running :3\n"
-        + "https://hanami.yorunoken.com/#support",
+        + "https://hanami.yorunoken.com/supporter",
         "osu!supporter required",
     );
 }
